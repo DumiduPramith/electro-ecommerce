@@ -1,34 +1,27 @@
 <div class="section-title">
   <h3 class="text-uppercase title">shipping address</h3>
 </div>
-<div class="form-group">
-  <input type="text" class="input" name="first-name" placeholder="First Name" />
-</div>
-<div class="form-group">
-  <input type="text" class="input" name="last-name" placeholder="Last Name" />
-</div>
-<div class="form-group">
-  <input type="email" class="input" name="email" placeholder="Email" />
-</div>
-<div class="form-group">
-  <input type="text" class="input" name="address" placeholder="Address" />
-</div>
-<div class="form-group">
-  <input type="text" class="input" name="city" placeholder="City" />
-</div>
-<div class="form-group">
-  <input type="text" class="input" name="country" placeholder="Country" />
-</div>
-<div class="form-group">
-  <input type="text" class="input" name="zip-code" placeholder="Zip Code" />
-</div>
-<div class="form-group">
-  <input type="text" class="input" name="tel" placeholder="Telephone" />
-</div>
-<div class="order-notes">
-  <textarea
-    name="order-notes"
-    class="input"
-    placeholder="Order Notes"
-  ></textarea>
-</div>
+<ng-container [formGroup]="form">
+  <div class="form-group" *ngFor="let field of fields">
+    <input
+      class="input"
+      [type]="field.type ?? 'text'"
+      [formControlName]="field.name"
+      [placeholder]="field.label"
+      [attr.aria-label]="field.label"
+      [attr.aria-invalid]="hasError(field.name)"
+      [attr.autocomplete]="field.autocomplete"
+    />
+    <small class="text-danger" *ngIf="hasError(field.name)">
+      Enter a valid {{ field.label | lowercase }}
+    </small>
+  </div>
+  <div class="order-notes">
+    <textarea
+      formControlName="notes"
+      class="input"
+      placeholder="Order Notes"
+      aria-label="Order Notes"
+    ></textarea>
+  </div>
+</ng-container>

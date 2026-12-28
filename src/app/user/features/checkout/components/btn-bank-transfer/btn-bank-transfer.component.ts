@@ -1,4 +1,5 @@
-import {Component} from '@angular/core'
+import {Component, Input} from '@angular/core'
+import {FormGroup} from '@angular/forms'
 
 @Component({
   selector: 'app-btn-bank-transfer',
@@ -6,13 +7,5 @@ import {Component} from '@angular/core'
   styleUrls: ['./btn-bank-transfer.component.scss'],
 })
 export class BtnBankTransferComponent {
-  bankTransfer = false
-
-  show() {
-    console.log(this.bankTransfer)
-  }
-
-  onCheckedChange(val: any) {
-    this.bankTransfer = val.target.value
-  }
+  @Input({required: true}) form!: FormGroup
 }

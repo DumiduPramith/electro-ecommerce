@@ -1,14 +1,28 @@
 <div class="container mb-5">
-  <div class="row">
-    <div class="billing-address col-md-7">
-      <app-billing-address></app-billing-address>
-    </div>
-    <div class="order-details col-md-5">
-      <app-order-details></app-order-details>
-      <div class="payment-method">
-        <app-btn-bank-transfer></app-btn-bank-transfer>
+  <p *ngIf="!shop.cart().length; else filled" class="text-center mt-5">
+    Your cart is empty. <a routerLink="/">Continue shopping</a>
+  </p>
+  <ng-template #filled>
+    <form class="row" [formGroup]="form" (ngSubmit)="placeOrder()">
+      <div class="billing-address col-md-7">
+        <app-billing-address [form]="form"></app-billing-address>
       </div>
-      <button class="primary-btn order-submit">Place Order</button>
-    </div>
-  </div>
+      <div class="order-details col-md-5">
+        <app-order-details></app-order-details>
+        <div class="payment-method">
+          <app-btn-bank-transfer [form]="form"></app-btn-bank-transfer>
+        </div>
+        <button type="submit" class="primary-btn order-submit">
+          Place Order
+        </button>
+        <p
+          *ngIf="form.touched && form.invalid"
+          class="text-danger text-center mt-2"
+          role="alert"
+        >
+          Please fill in the missing details
+        </p>
+      </div>
+    </form>
+  </ng-template>
 </div>

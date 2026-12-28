@@ -1,5 +1,6 @@
 import {NgModule} from '@angular/core'
 import {CommonModule} from '@angular/common'
+import {RouterModule} from '@angular/router'
 import {ErrorComponent} from './components/error/error.component'
 import {HeaderComponent} from './components/header/header.component'
 import {NotFoundComponent} from './components/not-found/not-found.component'
@@ -25,6 +26,7 @@ import {SharedModule} from '../shared/shared.module'
   ],
   imports: [
     CommonModule,
+    RouterModule,
     SharedModule,
     StoreModule.forFeature('top-header', headerReducer),
     EffectsModule.forFeature([CoreEffects]),

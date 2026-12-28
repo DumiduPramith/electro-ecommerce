@@ -5,12 +5,14 @@
     (mouseout)="hover = false"
   >
     <div class="product-img d-flex justify-content-center">
-      <img [src]="product_data.product_img" />
+      <img [src]="product_data.product_img" [alt]="product_data.product_name" />
     </div>
     <div class="product-body text-center">
       <p class="product-category text-uppercase">{{ product_data.category }}</p>
       <h3 class="product-name text-uppercase">
-        <a href="">{{ product_data.product_name }}</a>
+        <a [routerLink]="['/product', product_data.product_id]">{{
+          product_data.product_name
+        }}</a>
       </h3>
       <h4 class="product-price">
         ${{ product_data.product_price }}
@@ -28,15 +30,31 @@
         ></i>
       </div>
       <div class="product-btns">
-        <button class="add-to-wishlist">
-          <i class="fa fa-heart"></i>
-          <span class="tooltip-a">add to wishlist</span>
+        <button
+          type="button"
+          class="add-to-wishlist"
+          [attr.aria-pressed]="shop.inWishlist(product_data.product_id)"
+          (click)="shop.toggleWishlist(item)"
+        >
+          <app-add-wishlist
+            [active]="shop.inWishlist(product_data.product_id)"
+          ></app-add-wishlist>
+          <span class="tooltip-a">{{
+            shop.inWishlist(product_data.product_id)
+              ? 'remove from wishlist'
+              : 'add to wishlist'
+          }}</span>
         </button>
         <button class="add-to-compare">
           <i class="fa fa-exchange"></i>
           <span class="tooltip-a">add to compare</span>
         </button>
-        <button class="quick-view" tabindex="-1">
+        <button
+          type="button"
+          class="quick-view"
+          tabindex="-1"
+          [routerLink]="['/product', product_data.product_id]"
+        >
           <i class="fa fa-eye"></i>
           <span class="tooltip-a">quick view</span>
         </button>
@@ -49,6 +67,6 @@
     (mouseover)="hover = true"
     (mouseout)="hover = false"
   >
-    <app-add-cart class="add-to-cart"></app-add-cart>
+    <app-add-cart class="add-to-cart" [item]="item"></app-add-cart>
   </div>
 </div>

@@ -1,4 +1,5 @@
-import {Component} from '@angular/core'
+import {Component, Input, inject} from '@angular/core'
+import {ShopItem, ShopService} from '../../../../../core/services/shop.service'
 
 @Component({
   selector: 'app-move-wishlist-btn',
@@ -6,5 +7,6 @@ import {Component} from '@angular/core'
   styleUrls: ['./move-wishlist-btn.component.scss'],
 })
 export class MoveWishlistBtnComponent {
-  move_wishlist() {}
+  @Input({required: true}) item!: ShopItem
+  shop = inject(ShopService)
 }

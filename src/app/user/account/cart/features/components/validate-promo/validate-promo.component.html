@@ -1,4 +1,11 @@
 <div class="d-flex">
-  <input type="text" placeholder="Promo Code" />
-  <button>Submit</button>
+  <input
+    #code
+    type="text"
+    placeholder="Promo Code"
+    aria-label="Promo Code"
+    (keyup.enter)="submit(code.value)"
+  />
+  <button type="button" (click)="submit(code.value)">Submit</button>
 </div>
+<small role="status">{{ message }}</small>

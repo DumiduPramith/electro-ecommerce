@@ -1,6 +1,10 @@
-import {Component, Input, OnInit} from '@angular/core'
+import {Component, Input, OnInit, inject} from '@angular/core'
 import {ProductDetails} from '../../interfaces/productDetails.interface'
-import {product_details} from '../../defaultData/product.default'
+import {
+  MAX_QTY,
+  ShopItem,
+  ShopService,
+} from '../../../core/services/shop.service'
 
 @Component({
   selector: 'app-product-details',
@@ -8,9 +12,28 @@ import {product_details} from '../../defaultData/product.default'
   styleUrls: ['./product-details.component.scss'],
 })
 export class ProductDetailsComponent implements OnInit {
-  @Input() product: ProductDetails = product_details
+  @Input({required: true}) product!: ProductDetails
+  shop = inject(ShopService)
 
-  constructor() {}
+  qty = 1
+  maxQty = MAX_QTY
+  options: {[name: string]: string} = {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    for (const [name, values] of Object.entries(
+      this.product.productOptions ?? {}
+    )) {
+      this.options[name] = Object.values(values)[0]
+    }
+  }
+
+  get item(): ShopItem {
+    return {
+      id: this.product.productId,
+      name: this.product.productName,
+      image: this.product.productImage,
+      price: this.product.productPrice,
+      options: {...this.options},
+    }
+  }
 }

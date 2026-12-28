@@ -1,5 +1,7 @@
 import {NgModule} from '@angular/core'
 import {CommonModule} from '@angular/common'
+import {FormsModule} from '@angular/forms'
+import {RouterModule} from '@angular/router'
 import {ItemQuantityComponent} from './components/item-quantity/item-quantity.component'
 import {TitleComponent} from './components/title/title.component'
 import {CollectionCardComponent} from './components/collection/collection.component'
@@ -45,7 +47,13 @@ import {PriceFilterComponent} from './components/price-filter/price-filter.compo
     TickFilterComponent,
     PriceFilterComponent,
   ],
-  imports: [CommonModule, CarouselModule, MatSliderModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    CarouselModule,
+    MatSliderModule,
+  ],
   exports: [
     CollectionCardComponent,
     ProductCardComponent,

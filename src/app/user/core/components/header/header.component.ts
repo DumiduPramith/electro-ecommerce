@@ -1,4 +1,5 @@
-import {Component, OnInit} from '@angular/core'
+import {Component, OnInit, inject} from '@angular/core'
+import {ShopService} from '../../services/shop.service'
 import {select, Store} from '@ngrx/store'
 import {invokeHeaderAPI} from '../../store/actions/core.actions'
 import {selectHeader} from '../../store/selectors/core.selector'
@@ -9,6 +10,8 @@ import {selectHeader} from '../../store/selectors/core.selector'
   styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
+  shop = inject(ShopService)
+
   constructor(private store: Store) {}
 
   phone = 0

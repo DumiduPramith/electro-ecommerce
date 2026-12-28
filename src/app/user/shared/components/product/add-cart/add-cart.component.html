@@ -1,4 +1,4 @@
-<button class="add-to-cart-btn">
+<button type="button" class="add-to-cart-btn" (click)="add()">
   <i class="fa fa-shopping-cart"></i>
-  add to cart
+  <span aria-live="polite">{{ added ? 'added' : 'add to cart' }}</span>
 </button>

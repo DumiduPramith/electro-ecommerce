@@ -5,7 +5,7 @@ import {BillingAddressComponent} from './components/billing-address/billing-addr
 import {OrderDetailsComponent} from './components/order-details/order-details.component'
 import {RouterModule, Routes} from '@angular/router'
 import {BtnBankTransferComponent} from './components/btn-bank-transfer/btn-bank-transfer.component'
-import {FormsModule} from '@angular/forms'
+import {ReactiveFormsModule} from '@angular/forms'
 
 const routes: Routes = [{path: '', component: CheckoutComponent}]
 
@@ -16,6 +16,6 @@ const routes: Routes = [{path: '', component: CheckoutComponent}]
     OrderDetailsComponent,
     BtnBankTransferComponent,
   ],
-  imports: [CommonModule, FormsModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule.forChild(routes)],
 })
 export class CheckoutModule {}

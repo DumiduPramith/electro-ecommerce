@@ -4,7 +4,7 @@ export interface CardInterface {
 }
 
 export interface CardItemInterface {
-  product_id?: number
+  product_id: number
   product_img: string
   category: string
   product_name: string

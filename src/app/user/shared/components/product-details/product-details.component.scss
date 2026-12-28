@@ -109,3 +109,13 @@ a {
 .product-btns li a {
   font-size: 12px;
 }
+
+.product-btns li button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2b2d42;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}

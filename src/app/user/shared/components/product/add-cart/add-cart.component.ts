@@ -1,15 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, inject} from '@angular/core'
+import {ShopItem, ShopService} from '../../../../core/services/shop.service'
 
 @Component({
   selector: 'app-add-cart',
   templateUrl: './add-cart.component.html',
-  styleUrls: ['./add-cart.component.scss']
+  styleUrls: ['./add-cart.component.scss'],
 })
-export class AddCartComponent implements OnInit {
+export class AddCartComponent {
+  @Input({required: true}) item!: ShopItem
+  @Input() qty = 1
+  private shop = inject(ShopService)
+  added = false
 
-  constructor() { }
-
-  ngOnInit(): void {
+  add() {
+    this.shop.addToCart(this.item, this.qty)
+    this.added = true
+    setTimeout(() => (this.added = false), 1500)
   }
-
 }

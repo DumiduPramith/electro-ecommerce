@@ -1,27 +1,49 @@
-<div class="container">
+<div class="container mb-5">
   <div class="d-flex justify-content-center align-items-center mt-4">
     <mat-icon class="me-2" fontIcon="favorite"></mat-icon>
     <h2>My Wishlist</h2>
   </div>
-  <div>
-    <table>
-      <tr>
-        <th>Product name</th>
-        <th>Unit price</th>
-        <th>Stock status</th>
-      </tr>
-      <tr>
-        <td>
-          <div class="d-flex align-items-center">
-            <div class="box me-3">
-              <img src="{{ item.image }}" />
+  <p *ngIf="!shop.wishlist().length; else filled" class="text-center mt-5">
+    Your wishlist is empty. <a routerLink="/">Continue shopping</a>
+  </p>
+  <ng-template #filled>
+    <div class="table-responsive mt-4">
+      <table>
+        <tr>
+          <th>Product name</th>
+          <th>Unit price</th>
+          <th>Stock status</th>
+          <th></th>
+        </tr>
+        <tr *ngFor="let item of shop.wishlist()">
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="box me-3">
+                <img [src]="item.image" alt="" />
+              </div>
+              <a [routerLink]="['/product', item.id]">{{ item.name }}</a>
             </div>
-            {{ item.title }}
-          </div>
-        </td>
-        <td>Rs.{{ item.price }}</td>
-        <td>{{ item.status }}</td>
-      </tr>
-    </table>
-  </div>
+          </td>
+          <td>{{ item.price | currency }}</td>
+          <td>In Stock</td>
+          <td class="text-end">
+            <button
+              type="button"
+              class="btn btn-danger me-2"
+              (click)="shop.moveToCart(item)"
+            >
+              Add to cart
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="shop.toggleWishlist(item)"
+            >
+              Remove
+            </button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </ng-template>
 </div>

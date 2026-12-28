@@ -1,4 +1,9 @@
-import {Component} from '@angular/core'
+import {Component, Input, inject} from '@angular/core'
+import {
+  CartItem,
+  MAX_QTY,
+  ShopService,
+} from '../../../../../core/services/shop.service'
 
 @Component({
   selector: 'app-item-card',
@@ -6,12 +11,11 @@ import {Component} from '@angular/core'
   styleUrls: ['./item-card.component.scss'],
 })
 export class ItemCardComponent {
-  item = {
-    image: '/assets/img/product01.png',
-    title: 'Plain Shirt & Buttoned Skirt',
-    color: 'OLIVE/MULTI',
-    size: 'S',
-    price: 39.99,
-    status: 'In Stock',
+  @Input({required: true}) item!: CartItem
+  shop = inject(ShopService)
+  maxQty = MAX_QTY
+
+  setQty(input: HTMLInputElement) {
+    input.value = String(this.shop.setQty(this.item, input.valueAsNumber))
   }
 }

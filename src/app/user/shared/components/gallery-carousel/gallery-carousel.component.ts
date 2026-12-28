@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core'
+import {Component, Input, OnInit, ViewChild} from '@angular/core'
 import {OwlOptions, SlidesOutputData} from 'ngx-owl-carousel-o'
 
 @Component({
@@ -22,6 +22,11 @@ export class GalleryCarouselComponent implements OnInit {
     },
   }
 
+  // the slide that is shown first
+  @Input({required: true}) set image(url: string) {
+    this.images[1] = url
+  }
+
   constructor() {}
   images = [
     '/assets/img/product08.png',
@@ -35,7 +40,6 @@ export class GalleryCarouselComponent implements OnInit {
   activeImg = 1
 
   getData(data: SlidesOutputData) {
-    console.log(data)
     this.next(data)
   }
 

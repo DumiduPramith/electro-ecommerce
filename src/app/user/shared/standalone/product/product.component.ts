@@ -1,11 +1,10 @@
 import {CommonModule} from '@angular/common'
 import {Component, OnDestroy, OnInit} from '@angular/core'
+import {ActivatedRoute, Router} from '@angular/router'
+import {Subscription, switchMap} from 'rxjs'
 import {SharedModule} from '../../shared.module'
-import {ProductService} from './services/product.service'
-import {Subscription} from 'rxjs'
-import {product_details} from '../../defaultData/product.default'
 import {ProductInterface} from './model'
-import {cardDefault} from '../../defaultData/card.default'
+import {ProductService} from './services/product.service'
 
 @Component({
   selector: 'app-product',
@@ -15,26 +14,36 @@ import {cardDefault} from '../../defaultData/card.default'
   styleUrls: ['./product.component.scss'],
 })
 export class ProductComponent implements OnInit, OnDestroy {
-  // @ts-ignore
-  productDetailsSubscription: Subscription
-  constructor(private fetchProductDetails: ProductService) {}
+  private productDetailsSubscription = Subscription.EMPTY
+
+  constructor(
+    private fetchProductDetails: ProductService,
+    private route: ActivatedRoute,
+    private router: Router
+  ) {}
+
   selectedTab = 3
-  productData: ProductInterface = {
-    product_details: product_details,
-    related_products: {0: cardDefault},
-  }
+
+  productData?: ProductInterface
+
   ngOnInit(): void {
-    this.productDetailsSubscription = this.fetchProductDetails
-      .fetchDetails(10)
+    this.productDetailsSubscription = this.route.paramMap
+      .pipe(
+        switchMap((params) =>
+          this.fetchProductDetails.fetchDetails(Number(params.get('id')))
+        )
+      )
       .subscribe((data) => {
-        this.productData = data
+        if (data) {
+          this.productData = data
+        } else {
+          this.router.navigate(['/'])
+        }
       })
   }
 
   ngOnDestroy() {
-    if (this.productDetailsSubscription) {
-      this.productDetailsSubscription.unsubscribe()
-    }
+    this.productDetailsSubscription.unsubscribe()
   }
 
   setTab(id: number) {

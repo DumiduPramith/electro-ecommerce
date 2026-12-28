@@ -15,7 +15,7 @@ import {ProductData} from 'src/app/user/DataApi/product.data'
 export class SearchComponent implements OnInit {
   options = {0: 'position', 1: 'Popular'}
   limit = [20, 30]
-  data: CardItemInterface = ProductData.related_products[0]
+  data: CardItemInterface = ProductData.related_products[1]
 
   constructor() {}
 

@@ -13,7 +13,7 @@ const routes: Routes = [
           import('./core/home/home.module').then((m) => m.HomeModule),
       },
       {
-        path: 'product',
+        path: 'product/:id',
         loadComponent: () =>
           import('./shared/standalone/product/product.component').then(
             (mod) => mod.ProductComponent
@@ -43,6 +43,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('./account/wishlist/wishlist.module').then(
             (m) => m.WishlistModule
+          ),
+      },
+      {
+        path: 'orders',
+        loadChildren: () =>
+          import('./account/tracking/tracking.module').then(
+            (m) => m.TrackingModule
           ),
       },
     ],

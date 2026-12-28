@@ -1,35 +1,44 @@
 <div class="d-flex">
   <div class="box">
-    <img src="{{ item.image }}" />
+    <img [src]="item.image" alt="" />
   </div>
   <div class="d-flex flex-column full-width">
     <div class="d-flex justify-content-between full-width">
       <div class="d-flex flex-column full-width">
-        <h6>{{ item.title }}</h6>
-        <p>Color: {{ item.color }}</p>
-        <p>Size: {{ item.size }}</p>
-        <p>{{ item.status }}</p>
+        <h6>
+          <a [routerLink]="['/product', item.id]">{{ item.name }}</a>
+        </h6>
+        <p *ngFor="let option of item.options | keyvalue">
+          {{ option.key | titlecase }}: {{ option.value }}
+        </p>
+        <p>In Stock</p>
       </div>
       <div class="d-flex justify-content-between full-width">
         <div class="d-flex flex-column align-items-center">
           <h6 class="heading">Each</h6>
-          <h6 class="bold">Rs. {{ item.price }}</h6>
+          <h6 class="bold">{{ item.price | currency }}</h6>
         </div>
         <div class="d-flex flex-column align-items-center">
           <h6 class="heading">Quantity</h6>
-          <input type="number" value="1" />
+          <input
+            #qty
+            type="number"
+            min="1"
+            [max]="maxQty"
+            [value]="item.qty"
+            [attr.aria-label]="'Quantity of ' + item.name"
+            (change)="setQty(qty)"
+          />
         </div>
         <div class="d-flex flex-column align-items-center">
           <h6 class="heading">Total</h6>
-          <h6 class="bold">Rs. {{ item.price }}</h6>
+          <h6 class="bold">{{ item.price * item.qty | currency }}</h6>
         </div>
-        <div></div>
-        <div></div>
       </div>
     </div>
     <div class="d-flex mt-1">
-      <app-remove-btn></app-remove-btn>
-      <app-move-wishlist-btn></app-move-wishlist-btn>
+      <app-remove-btn [item]="item"></app-remove-btn>
+      <app-move-wishlist-btn [item]="item"></app-move-wishlist-btn>
     </div>
   </div>
 </div>

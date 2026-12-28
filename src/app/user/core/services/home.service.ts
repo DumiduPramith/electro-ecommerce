@@ -1,6 +1,6 @@
 import {HttpClient} from '@angular/common/http'
 import {Injectable} from '@angular/core'
-import {Home} from '../interfaces'
+import {Home} from '../home/interfaces'
 
 @Injectable({
   providedIn: 'root',

@@ -1,14 +1,19 @@
-<div id="section" class="mb-5">
+<div id="section" class="mb-5" *ngIf="productData">
   <div class="container">
-    <app-breadcrumb [breadcrumb]="['test', 'test1']"></app-breadcrumb>
+    <app-breadcrumb [breadcrumb]="['Home', productData.product_details.productName]"></app-breadcrumb>
 
-    <div class="row d-flex align-items-lg-center">
+    <!-- a list of one: another product gets a fresh gallery, options and quantity -->
+    <div
+      class="row d-flex align-items-lg-center"
+      *ngFor="let product of [productData.product_details]"
+    >
       <div class="col-lg-6">
-        <app-gallery-carousel></app-gallery-carousel>
+        <app-gallery-carousel
+          [image]="product.productImage"
+        ></app-gallery-carousel>
       </div>
       <div class="col-lg-6">
-        <!-- need to provide product details -->
-        <app-product-details></app-product-details>
+        <app-product-details [product]="product"></app-product-details>
       </div>
 
       <div class="section-tab">

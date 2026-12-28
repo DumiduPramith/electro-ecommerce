@@ -11,17 +11,23 @@
     </div>
   </div>
   <div class="order-products">
-    <div class="order-col">
-      <div>1x Product Name Goes Here</div>
-      <div>$980.00</div>
-    </div>
-    <div class="order-col">
-      <div>1x Product Name Goes Here</div>
-      <div>$980.00</div>
+    <div class="order-col" *ngFor="let item of shop.cart()">
+      <div>{{ item.qty }}x {{ item.name }}</div>
+      <div>{{ item.price * item.qty | currency }}</div>
     </div>
   </div>
   <div class="order-col">
+    <div>Shipping</div>
+    <div>{{ shop.shipping() | currency }}</div>
+  </div>
+  <div class="order-col" *ngIf="shop.discount()">
+    <div>Discount</div>
+    <div>- {{ shop.discount() | currency }}</div>
+  </div>
+  <div class="order-col">
     <div><strong>TOTAL</strong></div>
-    <div><strong class="order-total">$294.00</strong></div>
+    <div>
+      <strong class="order-total">{{ shop.total() | currency }}</strong>
+    </div>
   </div>
 </div>

@@ -1,6 +1,7 @@
 export interface ProductDetails {
   productId: number
   productName: string
+  productImage: string
   productRating: number
   productReviews: number
   productPrice: number

@@ -1,4 +1,5 @@
-import {Component} from '@angular/core'
+import {Component, inject} from '@angular/core'
+import {ShopService} from '../../core/services/shop.service'
 
 @Component({
   selector: 'app-wishlist',
@@ -6,10 +7,5 @@ import {Component} from '@angular/core'
   styleUrls: ['./wishlist.component.scss'],
 })
 export class WishlistComponent {
-  item = {
-    image: '/assets/img/product01.png',
-    title: 'laptop',
-    price: 152000.0,
-    status: 'in stock',
-  }
+  shop = inject(ShopService)
 }

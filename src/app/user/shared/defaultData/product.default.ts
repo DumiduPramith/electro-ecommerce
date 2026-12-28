@@ -1,6 +1,7 @@
 export const product_details = {
   productId: 10,
   productName: 'Product Name',
+  productImage: '/assets/img/product01.png',
   productRating: 4,
   productReviews: 6,
   productPrice: 600,

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HotDealsComponent } from './hot-deals.component';
+import { HotDealsSection } from './hot-deals.component';
 
-describe('HotDealsComponent', () => {
-  let component: HotDealsComponent;
-  let fixture: ComponentFixture<HotDealsComponent>;
+describe('HotDealsSection', () => {
+  let component: HotDealsSection;
+  let fixture: ComponentFixture<HotDealsSection>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ HotDealsComponent ]
+      declarations: [ HotDealsSection ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(HotDealsComponent);
+    fixture = TestBed.createComponent(HotDealsSection);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
